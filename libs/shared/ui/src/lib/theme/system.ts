@@ -18,17 +18,17 @@ const config = defineConfig({
       },
       colors: {
         brand: {
-          50: { value: "#f4f6f4" },
-          100: { value: "#e6ebe8" },
-          200: { value: "#c9d2cc" },
-          300: { value: "#a8b5ae" },
-          400: { value: "#87968e" },
-          500: { value: "#68746e" },
-          600: { value: "#2a3530" },
-          700: { value: "#24302b" },
-          800: { value: "#1c2521" },
-          900: { value: "#151c19" },
-          950: { value: "#0c110f" }
+          50: { value: "#f5f6fb" },
+          100: { value: "#e8eaf6" },
+          200: { value: "#cdd2ec" },
+          300: { value: "#a9b1dd" },
+          400: { value: "#7f89c9" },
+          500: { value: "#5a63b0" },
+          600: { value: "#3e4596" },
+          700: { value: "#333a7d" },
+          800: { value: "#282d61" },
+          900: { value: "#1c2045" },
+          950: { value: "#10122a" }
         }
       }
     },
