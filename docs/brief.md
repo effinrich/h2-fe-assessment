@@ -86,8 +86,10 @@ discarding marks, and cancelling keeps the canvas.
 
 **Against the reference:** the demo renders the brief's own text as live type
 in the canvas and offers an "Export PDF" button. This one rasterises, which
-is cheaper to draw and costs the sharpness and the way back to a PDF — the
-trade is written down in 0012 rather than left to be noticed.
+is cheaper to draw, and the cost of that is written down in 0012 rather than
+left to be noticed. The way back to a PDF came afterwards, in 0018: the file
+that comes out is the source PDF with the marks on top, so the document in it
+is still text rather than a picture of text.
 
 **Verified by** the type system, the boundary rules, and the walkthrough.
 
@@ -135,6 +137,13 @@ canvas, cropped to the crop — as a PNG, or to the clipboard with `Ctrl`, or
 as SVG with `Alt`. The crop stays where it is afterwards, so it can be
 adjusted and exported again.
 
+**The document comes back too.** The brief's task 4 asks for the user's data
+back "in formats that are familiar and universal", and the camera answers
+that for a region of the canvas. The document itself answers it in 0018: the
+header has an Export PDF button, and what it writes is the source PDF with
+the marks on top — the document is still text, and the marks are a layer
+over it.
+
 **Against the reference:** the demo that came with the brief is tldraw's
 [screenshot tool](https://tldraw.dev/examples/screenshot-tool), and the brief
 is explicit that the demos are "not our own design" and that the submission
@@ -150,24 +159,32 @@ warning before marks are discarded, the colour mode that follows the canvas,
 and the fact that the document never leaves the browser.
 
 **Engineering** is answered by the repository above, by the gate that derives
-its own targets, by the boundaries enforced in lint, and by the decision
-records — including the ones that record a decision _not_ to do something.
+its own targets, by the unit tests it runs, by the boundaries enforced in
+lint, and by the decision records — including the ones that record a decision
+_not_ to do something.
 
-**Teamwork** is answered by a narrated walkthrough of the product, by fifteen
-decision records, and by the commit history, which names the agent that had
-a hand in each commit. It is also answered by the record of what went wrong:
-0017 tells the camera from both ends — four agents building a frame and
-an export pipeline of their own, a directive that did not land, and the
-decision that followed — and [safeguards.md](safeguards.md) is the wider
-account of the same period and of what the process had to become to be
-trustworthy. The brief also names session transcripts with AI agents as
-evidence it likes, and those are the one thing here that is missing: see the
-next section.
+**Teamwork** is answered by a narrated walkthrough of the product, by sixteen
+decision records, by the commit history, which names the agent that had a
+hand in each commit, and by the [session transcripts](transcripts/README.md) —
+the record of the work as it happened. It is also answered by the record of
+what went wrong: 0017 tells the camera from both ends — four agents building
+a frame and an export pipeline of their own, a directive that did not land,
+and the decision that followed — and [safeguards.md](safeguards.md) is the
+wider account of the same period and of what the process had to become to be
+trustworthy.
 
 ## Where this is behind
 
-- **No session transcripts.** The brief names them among the evidence it
-  likes, next to the walkthrough and the decision notes, and the other two
-  are here. Transcripts of the sessions behind this work are not, because the
-  only record of them that existed carried local paths and session
-  identifiers out of the machine with it.
+Nothing the brief asked for is missing now. The four tasks are answered
+above, and the evidence it names is here: the walkthrough, the decision
+records, the commit history and the session transcripts.
+
+What is left are the trade-offs the records name, and they are named rather
+than hidden. The canvas is rasterised, so a long document costs memory in
+proportion to its page count (0012). There is a unit test loop over the logic
+that has no DOM in it (0019), and the editor, the canvas and the React tree
+are still not covered, because a test of those needs a DOM. And the
+collaboration went through a period in which a compromised machine and a set
+of agents that disagreed with each other cost real time:
+[safeguards.md](safeguards.md) has that account, and the transcripts have the
+raw material behind it.
